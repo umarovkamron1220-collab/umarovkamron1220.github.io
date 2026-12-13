@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minimal Word</title>
+
+<style>
+:root {
+    --bg: #f5f5f2;
+    --paper: #ffffff;
+    --text: #252525;
+    --muted: #999999;
+    --line: #e9e9e5;
+    --accent: #343c35;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+header {
+    height: 72px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #a2a69f;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font: inherit;
+}
+
+.save-status {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.primary-btn:hover {
+    opacity: .85;
+}
+
+.secondary-btn {
+    background: white;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+/* MAIN */
+
+main {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.document-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+#documentTitle {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    width: 70%;
+    color: var(--text);
+}
+
+.document-info small {
+    color: var(--muted);
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 13px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px 10px 0 0;
+}
+
+.toolbar button {
+    background: white;
+    border: 1px solid transparent;
+    padding: 8px 11px;
+    border-radius: 5px;
+    font-size: 14px;
+    min-width: 32px;
+}
+
+.toolbar button:hover,
+.toolbar button.active {
+    background: #f0f1ed;
+    border-color: var(--line);
+}
+
+.toolbar select {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: white;
+    color: var(--text);
+    font-size: 13px;
+    max-width: 145px;
+}
+
+.separator {
+    width: 1px;
+    height: 25px;
+    background: var(--line);
+    margin: 0 4px;
+}
+
+/* WRITING AREA */
+
+.paper-container {
+    background: #eaeae6;
+    padding: 35px 15px;
+    border: 1px solid var(--line);
+    border-top: none;
+}
+
+.paper {
+    background: var(--paper);
+    max-width: 780px;
+    min-height: 900px;
+    margin: auto;
+    padding: 85px 90px;
+    box-shadow: 0 3px 20px rgba(0,0,0,.035);
+}
+
+#editor {
+    min-height: 720px;
+    outline: none;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #292929;
+    overflow-wrap: break-word;
+}
+
+#editor:empty::before {
+    content: "Start writing something beautiful...";
+    color: #c5c5c0;
+    pointer-events: none;
+}
+
+#editor h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+#editor h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+#editor p {
+    margin-bottom: 14px;
+}
+
+#editor ul,
+#editor ol {
+    padding-left: 25px;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 18px 5%;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    header {
+        padding: 0 16px;
+    }
+
+    main {
+        margin: 25px auto;
+        padding: 0 10px;
+    }
+
+    .paper-container {
+        padding: 12px 6px;
+    }
+
+    .paper {
+        padding: 45px 25px;
+    }
+
+    #documentTitle {
+        font-size: 20px;
+    }
+
+    .toolbar {
+        gap: 3px;
+        padding: 8px;
+    }
+
+    .toolbar select {
+        max-width: 115px;
+    }
+}
+
+/* PRINT */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    header,
+    .document-info,
+    .toolbar,
+    footer {
+        display: none !important;
+    }
+
+    main {
+        margin: 0;
+        padding: 0;
+    }
+
+    .paper-container {
+        padding: 0;
+        background: white;
+        border: none;
+    }
+
+    .paper {
+        box-shadow: none;
+        padding: 20mm;
+        max-width: none;
+    }
+
+    #editor {
+        min-height: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">minimal<span>.</span>word</div>
+
+    <div class="header-actions">
+        <span class="save-status" id="saveStatus">
+            All changes saved
+        </span>
+        <button class="secondary-btn" onclick="newDocument()">
+            New
+        </button>
+        <button class="primary-btn" onclick="downloadText()">
+            Export
+        </button>
+    </div>
+</header>
+
+<main>
+
+    <div class="document-info">
+        <input
+            type="text"
+            id="documentTitle"
+            value="Untitled Document"
+            aria-label="Document title"
+        >
+        <small id="date"></small>
+    </div>
+
+    <div class="toolbar">
+
+        <select id="fontFamily" onchange="changeFont(this.value)">
+            <option value="Georgia">Georgia</option>
+            <option value="Arial">Arial</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Courier New">Courier New</option>
+        </select>
+
+        <select id="fontSize" onchange="changeSize(this.value)">
+            <option value="2">12 px</option>
+            <option value="3" selected>16 px</option>
+            <option value="4">18 px</option>
+            <option value="5">24 px</option>
+            <option value="6">32 px</option>
+        </select>
+
+        <div class="separator"></div>
+
+        <button onclick="format('bold')" title="Bold">
+            <b>B</b>
+        </button>
+
+        <button onclick="format('italic')" title="Italic">
+            <i>I</i>
+        </button>
+
+        <button onclick="format('underline')" title="Underline">
+            <u>U</u>
+        </button>
+
+        <div class="separator"></div>
+
+        <button onclick="format('justifyLeft')" title="Align left">
+            ≡
+        </button>
+
+        <button onclick="format('justifyCenter')" title="Center">
+            ☰
+        </button>
+
+        <button onclick="format('justifyRight')" title="Align right">
+            ≡
+        </button>
+
+        <div class="separator"></div>
+
+        <select onchange="formatBlock(this.value); this.value='p'">
+            <option value="p">Paragraph</option>
+            <option value="h1">Heading 1</option>
+            <option value="h2">Heading 2</option>
+            <option value="blockquote">Quote</option>
+        </select>
+
+        <button onclick="format('insertUnorderedList')" title="Bullet list">
+            • List
+        </button>
+
+        <button onclick="format('insertOrderedList')" title="Numbered list">
+            1. List
+        </button>
+
+        <div class="separator"></div>
+
+        <button onclick="format('undo')" title="Undo">
+            ↶
+        </button>
+
+        <button onclick="format('redo')" title="Redo">
+            ↷
+        </button>
+
+    </div>
+
+    <div class="paper-container">
+        <div class="paper">
+            <div
+                id="editor"
+                contenteditable="true"
+                spellcheck="true"
+                aria-label="Document editor"
+            ></div>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <span>minimal.word — A space for your thoughts.</span>
+    <span id="wordCount">0 words · 0 characters</span>
+</footer>
+
+<script>
+
+const editor = document.getElementById("editor");
+const title = document.getElementById("documentTitle");
+const status = document.getElementById("saveStatus");
+
+let saveTimer;
+
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    });
+
+// FORMATTING
+
+function format(command) {
+    editor.focus();
+    document.execCommand(command, false, null);
+    updateCount();
+    scheduleSave();
+}
+
+function changeFont(font) {
+    editor.focus();
+    document.execCommand("fontName", false, font);
+    scheduleSave();
+}
+
+function changeSize(size) {
+    editor.focus();
+    document.execCommand("fontSize", false, size);
+    scheduleSave();
+}
+
+function formatBlock(tag) {
+    editor.focus();
+    document.execCommand("formatBlock", false, tag);
+    scheduleSave();
+}
+
+// WORD COUNTER
+
+function updateCount() {
+    const text = editor.innerText.trim();
+
+    const words = text
+        ? text.split(/\s+/).length
+        : 0;
+
+    const characters = text.length;
+
+    document.getElementById("wordCount").textContent =
+        `${words} words · ${characters} characters`;
+}
+
+// SAVE DOCUMENT
+
+function scheduleSave() {
+    status.textContent = "Saving...";
+
+    clearTimeout(saveTimer);
+
+    saveTimer = setTimeout(saveDocument, 500);
+}
+
+function saveDocument() {
+    const data = {
+        title: title.value,
+        content: editor.innerHTML
+    };
+
+    try {
+        localStorage.setItem(
+            "minimalWordDocument",
+            JSON.stringify(data)
+        );
+
+        status.textContent = "All changes saved";
+    } catch (error) {
+        status.textContent = "Could not save";
+    }
+}
+
+// LOAD DOCUMENT
+
+function loadDocument() {
+    const saved = localStorage.getItem(
+        "minimalWordDocument"
+    );
+
+    if (saved) {
+        try {
+            const data = JSON.parse(saved);
+
+            title.value = data.title || "Untitled Document";
+            editor.innerHTML = data.content || "";
+        } catch (error) {
+            console.error("Could not load document", error);
+        }
+    }
+
+    updateCount();
+}
+
+// NEW DOCUMENT
+
+function newDocument() {
+    if (!confirm("Create a new document? Unsaved content will be cleared.")) {
+        return;
+    }
+
+    title.value = "Untitled Document";
+    editor.innerHTML = "";
+
+    saveDocument();
+    updateCount();
+}
+
+// EXPORT TEXT FILE
+
+function downloadText() {
+    const text = editor.innerText;
+
+    const blob = new Blob(
+        [text],
+        { type: "text/plain;charset=utf-8" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download =
+        (title.value.trim() || "document") + ".txt";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+// LISTENERS
+
+editor.addEventListener("input", () => {
+    updateCount();
+    scheduleSave();
+});
+
+title.addEventListener("input", scheduleSave);
+
+// SAVE WHEN CLOSING
+
+window.addEventListener("beforeunload", saveDocument);
+
+// START
+
+loadDocument();
+
+</script>
+
+</body>
+</html>
